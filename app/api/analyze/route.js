@@ -1,6 +1,13 @@
 import OpenAI from "openai";
 
 export const runtime = "nodejs";
+export async function GET() {
+  const ok = !!process.env.OPENAI_API_KEY;
+  return new Response(
+    JSON.stringify({ ok, message: 'Send a POST with form-data field "image".' }),
+    { headers: { "content-type": "application/json" } }
+  );
+}
 
 export async function POST(req) {
   try {
